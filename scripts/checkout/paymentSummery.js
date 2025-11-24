@@ -1,3 +1,4 @@
+
 let priceHtml = ''
 
 export default function renderPriceSummary(){
