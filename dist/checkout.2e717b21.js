@@ -760,18 +760,16 @@ var _cartJs = require("../../data/cart.js");
 var _productsJs = require("../../data/products.js");
 var _moneyJs = require("../utils/money.js");
 var _deliveryoptionsJs = require("../../data/deliveryoptions.js");
+var _paymentSummeryJs = require("./paymentSummery.js");
+var _paymentSummeryJsDefault = parcelHelpers.interopDefault(_paymentSummeryJs);
 var _dayjs = require("dayjs");
 var _dayjsDefault = parcelHelpers.interopDefault(_dayjs);
 function orderSummary() {
     let checkoutHtml = '';
     (0, _cartJs.cart).forEach((product_incart)=>{
         let productId = product_incart.productId;
-        let matchingItem = (0, _productsJs.products).find((product)=>{
-            return product.id === productId;
-        });
-        let deliveryOPTid = (0, _deliveryoptionsJs.deliveryOptions).find((item)=>{
-            return item.deliveryId === product_incart.deliveryOption;
-        });
+        let matchingItem = (0, _productsJs.getProduct)(productId);
+        let deliveryOPTid = (0, _deliveryoptionsJs.getDeliveryOPtion)(product_incart.deliveryOption);
         const today = (0, _dayjsDefault.default)();
         const deliveryDate = today.add(deliveryOPTid.deliveryDays, 'day').format('dddd, MMMM D');
         checkoutHtml += `
@@ -820,7 +818,6 @@ function orderSummary() {
             const deliveryDate = today.add(option.deliveryDays, 'day').format('dddd, MMMM D');
             const deliveryPrice = option.priceCents === 0 ? 'FREE Shipping' : `$${(0, _moneyJs.Money)(option.priceCents)} - Shipping`;
             const isChecked = product_incart.deliveryOption === option.deliveryId;
-            console.log(isChecked);
             delopt = delopt + `
             <div class="delivery-option-js">
                 <label class="delivery-option">
@@ -848,12 +845,14 @@ function orderSummary() {
                 if (item.productId === dataset) (0, _cartJs.saveDeliveryInfo)(dataset);
             });
             orderSummary();
+            (0, _paymentSummeryJsDefault.default)();
         });
     });
     //my code
     document.querySelectorAll('.js-delete').forEach((btn)=>{
         btn.addEventListener('click', ()=>{
             (0, _cartJs.removeProduct)(btn.dataset.delete);
+            (0, _paymentSummeryJsDefault.default)();
         });
     });
 //ai code
@@ -876,7 +875,7 @@ function orderSummary() {
 // });
 }
 
-},{"../../data/cart.js":"aivgC","../../data/products.js":"4sgkT","../../data/deliveryoptions.js":"le6Ya","dayjs":"7jGxJ","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","../utils/money.js":"aBhv2"}],"aivgC":[function(require,module,exports,__globalThis) {
+},{"../../data/cart.js":"aivgC","../../data/products.js":"4sgkT","../../data/deliveryoptions.js":"le6Ya","dayjs":"7jGxJ","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","../utils/money.js":"aBhv2","./paymentSummery.js":"hGLsy"}],"aivgC":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "cart", ()=>cart);
@@ -930,7 +929,14 @@ function saveDeliveryInfo(productId) {
 },{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"4sgkT":[function(require,module,exports,__globalThis) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
+parcelHelpers.export(exports, "getProduct", ()=>getProduct);
 parcelHelpers.export(exports, "products", ()=>products);
+function getProduct(productId) {
+    let product = products.find((product)=>{
+        return product.id === productId;
+    });
+    return product;
+}
 const products = [
     {
         id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
@@ -1722,6 +1728,7 @@ module.exports = module.bundle.resolve("men-cozy-fleece-zip-up-hoodie-red.6029dd
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "deliveryOptions", ()=>deliveryOptions);
+parcelHelpers.export(exports, "getDeliveryOPtion", ()=>getDeliveryOPtion);
 let deliveryOptions = [
     {
         deliveryId: "1",
@@ -1739,6 +1746,11 @@ let deliveryOptions = [
         priceCents: 999
     }
 ];
+function getDeliveryOPtion(deliveryId) {
+    return deliveryOptions.find((Option)=>{
+        return Option.deliveryId === deliveryId;
+    });
+}
 
 },{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"7jGxJ":[function(require,module,exports,__globalThis) {
 !function(t, e) {
@@ -2104,37 +2116,53 @@ function Money(price) {
 var parcelHelpers = require("@parcel/transformer-js/src/esmodule-helpers.js");
 parcelHelpers.defineInteropFlag(exports);
 parcelHelpers.export(exports, "default", ()=>renderPriceSummary);
-let priceHtml = '';
+var _cartJs = require("../../data/cart.js");
+var _productsJs = require("../../data/products.js");
+var _moneyJs = require("../utils/money.js");
+var _deliveryoptionsJs = require("../../data/deliveryoptions.js");
 function renderPriceSummary() {
+    let totalProdPrice = 0;
+    let totalShipingPrice = 0;
+    let itemsInCart = 0;
+    (0, _cartJs.cart).forEach((element)=>{
+        itemsInCart += 1;
+        let productsInCart = (0, _productsJs.getProduct)(element.productId);
+        totalProdPrice += productsInCart.priceCents * element.quantity;
+        let productDeliveryOpt = (0, _deliveryoptionsJs.getDeliveryOPtion)(element.deliveryOption);
+        totalShipingPrice += productDeliveryOpt.priceCents;
+    });
+    let total = totalProdPrice + totalShipingPrice;
+    let totalTax = total * 0.1;
+    let totalWithTax = total + totalTax;
     function price_grid() {
-        priceHtml = priceHtml + `
+        const priceHtml = `
             <div class="payment-summary-title">
-                    Order Summary
+                    Order Summary</
                 </div>
 
                 <div class="payment-summary-row">
-                    <div>Items (3):</div>
-                    <div class="payment-summary-money">$42.75</div>
+                    <div>Items (${itemsInCart}):</div>
+                    <div class="payment-summary-money">$${(0, _moneyJs.Money)(totalProdPrice)}</div>
                 </div>
 
                 <div class="payment-summary-row">
                     <div>Shipping &amp; handling:</div>
-                    <div class="payment-summary-money">$4.99</div>
+                    <div class="payment-summary-money">$${(0, _moneyJs.Money)(totalShipingPrice)}</div>
                 </div>
 
                 <div class="payment-summary-row subtotal-row">
                     <div>Total before tax:</div>
-                    <div class="payment-summary-money">$47.74</div>
+                    <div class="payment-summary-money">$${(0, _moneyJs.Money)(total)}</div>
                 </div>
 
                 <div class="payment-summary-row">
                     <div>Estimated tax (10%):</div>
-                    <div class="payment-summary-money">$4.77</div>
+                    <div class="payment-summary-money">$${(0, _moneyJs.Money)(totalTax)}</div>
                 </div>
 
                 <div class="payment-summary-row total-row">
                     <div>Order total:</div>
-                    <div class="payment-summary-money">$52.51</div>
+                    <div class="payment-summary-money">$${(0, _moneyJs.Money)(totalWithTax)}</div>
                 </div>
 
                 <button class="place-order-button button-primary">
@@ -2147,6 +2175,6 @@ function renderPriceSummary() {
     document.querySelector('.payment-js').innerHTML = price_grid();
 }
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["jJIuQ","dedu1"], "dedu1", "parcelRequire233d", {}, "./", "/")
+},{"../../data/cart.js":"aivgC","../../data/products.js":"4sgkT","../utils/money.js":"aBhv2","../../data/deliveryoptions.js":"le6Ya","@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["jJIuQ","dedu1"], "dedu1", "parcelRequire233d", {}, "./", "/")
 
 //# sourceMappingURL=checkout.2e717b21.js.map
