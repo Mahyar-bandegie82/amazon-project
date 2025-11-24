@@ -9,7 +9,7 @@
 78C:\programing\learn-js\javascript-amazon-project\node_modules\@parcel\rust\lib134078706199637937 1
 75C:\programing\learn-js\javascript-amazon-project\node_modules\msgpackr\dist134078706201397928 1
 118C:\programing\learn-js\javascript-amazon-project\node_modules\@parcel\package-manager\test\fixtures\has-foo\subpackage134078706201067954 1
-53C:\programing\learn-js\javascript-amazon-project\dist134084900256821660 1
+53C:\programing\learn-js\javascript-amazon-project\dist134084920773376484 1
 101C:\programing\learn-js\javascript-amazon-project\node_modules\@parcel\transformer-babel\src\config.js134078706199887932 0
 80C:\programing\learn-js\javascript-amazon-project\node_modules\dayjs\locale\tr.js134078706203767926 0
 53C:\programing\learn-js\javascript-amazon-project\data134084675315944285 1
@@ -1501,7 +1501,7 @@
 116C:\programing\learn-js\javascript-amazon-project\node_modules\lmdb\dependencies\lmdb\libraries\liblmdb\mtest_remap.c134078706201617925 0
 117C:\programing\learn-js\javascript-amazon-project\node_modules\lmdb\dependencies\lmdb\libraries\liblmdb\sample-bdb.txt134078706202547925 0
 80C:\programing\learn-js\javascript-amazon-project\node_modules\dayjs\locale\kn.js134078706202997923 0
-74C:\programing\learn-js\javascript-amazon-project\dist\checkout.fa9f4e33.js134084898003870162 0
+74C:\programing\learn-js\javascript-amazon-project\dist\checkout.fa9f4e33.js134084920773346460 0
 110C:\programing\learn-js\javascript-amazon-project\node_modules\lmdb\dependencies\lmdb\libraries\liblmdb\tooltag134078706200637933 0
 115C:\programing\learn-js\javascript-amazon-project\node_modules\@parcel\runtime-js\src\helpers\browser\html-loader.js134078706200407924 0
 93C:\programing\learn-js\javascript-amazon-project\node_modules\caniuse-lite\data\regions\IN.js134078706204407920 0
@@ -4210,7 +4210,7 @@
 74C:\programing\learn-js\javascript-amazon-project\dist\checkout.2e717b21.js134084900256801653 0
 78C:\programing\learn-js\javascript-amazon-project\dist\checkout.2e717b21.js.map134084900256811666 0
 75C:\programing\learn-js\javascript-amazon-project\dist\checkout.50e70524.css134084897992707215 0
-78C:\programing\learn-js\javascript-amazon-project\dist\checkout.fa9f4e33.js.map134084898005709566 0
+78C:\programing\learn-js\javascript-amazon-project\dist\checkout.fa9f4e33.js.map134084920773366463 0
 67C:\programing\learn-js\javascript-amazon-project\dist\checkout.html134084898006039304 0
 102C:\programing\learn-js\javascript-amazon-project\dist\coffeemaker-with-glass-carafe-black.fcfc7152.jpg134084898003880154 0
 111C:\programing\learn-js\javascript-amazon-project\dist\double-elongated-twist-french-wire-earrings.e395e436.webp134084897994138901 0
@@ -4249,5 +4249,5 @@
 92C:\programing\learn-js\javascript-amazon-project\dist\women-chunky-beanie-gray.a79fc2a6.webp134084897994148903 0
 104C:\programing\learn-js\javascript-amazon-project\dist\women-french-terry-fleece-jogger-camo.f1084222.jpg134084897994440765 0
 95C:\programing\learn-js\javascript-amazon-project\dist\women-knit-ballet-flat-black.a0106761.jpg134084897994148903 0
-61C:\programing\learn-js\javascript-amazon-project\data\cart.js134084890918968142 0
+61C:\programing\learn-js\javascript-amazon-project\data\cart.js134084920773086484 0
 70C:\programing\learn-js\javascript-amazon-project\backend\products.json134073675642231014 0
