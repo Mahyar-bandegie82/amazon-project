@@ -1,4 +1,4 @@
-import { cart, removeProduct, saveDeliveryInfo } from "../../data/cart.js";
+import { cart } from "../../data/cart.js";
 import { products, getProduct } from "../../data/products.js";
 import { Money } from "../utils/money.js";
 import { deliveryOptions, getDeliveryOPtion } from "../../data/deliveryoptions.js";
@@ -8,7 +8,7 @@ import dayjs from "dayjs";
 export default function orderSummary() {
     let checkoutHtml = '';
 
-    cart.forEach((product_incart) => {
+    cart.cartItem.forEach((product_incart) => {
         let productId = product_incart.productId;
 
         let matchingItem = getProduct(productId)
@@ -94,9 +94,9 @@ export default function orderSummary() {
     document.querySelectorAll('.radio-input-js').forEach((radio) => {
         let dataset = radio.closest('.js-cart-item-container').dataset.delete;
         radio.addEventListener('change', () => {
-            cart.forEach((item) => {
+            cart.cartItem.forEach((item) => {
                 if (item.productId === dataset) {
-                    saveDeliveryInfo(dataset);
+                    cart.saveDeliveryInfo(dataset);
                 }
             })
             orderSummary()
@@ -109,7 +109,7 @@ export default function orderSummary() {
     //my code
     document.querySelectorAll('.js-delete').forEach((btn) => {
         btn.addEventListener('click', () => {
-            removeProduct(btn.dataset.delete)
+            cart.removeProduct(btn.dataset.delete)
             renderPriceSummary()
         })
     })

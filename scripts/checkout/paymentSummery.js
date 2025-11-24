@@ -8,7 +8,7 @@ export default function renderPriceSummary(){
     let totalShipingPrice = 0;
     let itemsInCart = 0
 
-    cart.forEach((element) =>{
+    cart.cartItem.forEach((element) =>{
         itemsInCart += 1
         let productsInCart = getProduct(element.productId);
         totalProdPrice += productsInCart.priceCents * element.quantity;
