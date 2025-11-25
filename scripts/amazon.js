@@ -34,14 +34,14 @@ products.forEach((product) => {
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="${ratingImages[product.rating.stars * 10]}">
+              src="${ratingImages[product.getStars()]}">
             <div class="product-rating-count link-primary">
               ${product.rating.count}
             </div>
           </div>
 
           <div class="product-price">
-            $${Money(product.priceCents)}
+            $${product.getPrice()}
           </div>
 
           <div class="product-quantity-container">

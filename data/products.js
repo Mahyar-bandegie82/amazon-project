@@ -1,8 +1,35 @@
+import { Money } from "../scripts/utils/money.js";
 export function getProduct(productId){
   let product = products.find((product)=>{
     return product.id === productId
   })
   return product
+}
+
+class product {
+  id;
+  image;
+  name;
+  rating;
+  priceCents;
+  keywords;
+
+  constructor(productDetail){
+    this.id = productDetail.id;
+    this.image = productDetail.image;
+    this.name = productDetail.name;
+    this.rating = productDetail.rating;
+    this.priceCents = productDetail.priceCents;
+    this.keywords = productDetail.keywords;
+  }
+
+  getStars(){
+    return this.rating.stars * 10
+  }
+
+  getPrice(){
+    return `$${Money(this.priceCents)}`
+  }
 }
 
 export const products = [
@@ -664,4 +691,6 @@ export const products = [
       "mens"
     ]
   }
-];
+].map((peoductdetail) => {
+  return new product(peoductdetail)
+})

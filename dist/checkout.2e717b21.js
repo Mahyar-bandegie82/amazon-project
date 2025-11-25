@@ -756,7 +756,7 @@ function orderSummary() {
                         ${matchingItem.name}
                     </div>
                     <div class="product-price">
-                        $${(0, _moneyJs.Money)(matchingItem.priceCents)}
+                        $${matchingItem.getPrice()}
                     </div>
                     <div class="product-quantity">
                         <span>
