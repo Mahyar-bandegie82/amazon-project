@@ -837,6 +837,19 @@ class product {
     getPrice() {
         return `$${(0, _moneyJs.Money)(this.priceCents)}`;
     }
+    getExtraHtml() {
+        return '';
+    }
+}
+class clothing extends product {
+    sizeChartLink;
+    constructor(productDetail){
+        super(productDetail);
+        this.sizeChartLink = productDetail.sizeChartLink;
+    }
+    getExtraHtml() {
+        return `<a href="${this.sizeChartLink}" target="_blank">size chart</a>`;
+    }
 }
 const products = [
     {
@@ -883,7 +896,7 @@ const products = [
             "mens"
         ],
         type: "clothing",
-        sizeChartLink: "images/clothing-size-chart.png"
+        sizeChartLink: new URL(require("844150d395660c4a")).href
     },
     {
         id: "54e0eccd-8f36-462b-b68a-8182611d9add",
@@ -1007,7 +1020,7 @@ const products = [
             "apparel"
         ],
         type: "clothing",
-        sizeChartLink: "images/clothing-size-chart.png"
+        sizeChartLink: new URL(require("844150d395660c4a")).href
     },
     {
         id: "aad29d11-ea98-41ee-9285-b916638cac4a",
@@ -1150,7 +1163,7 @@ const products = [
             "apparel"
         ],
         type: "clothing",
-        sizeChartLink: "images/clothing-size-chart.png"
+        sizeChartLink: new URL(require("844150d395660c4a")).href
     },
     {
         id: "a93a101d-79ef-4cf3-a6cf-6dbe532a1b4a",
@@ -1199,7 +1212,7 @@ const products = [
             "mens"
         ],
         type: "clothing",
-        sizeChartLink: "images/clothing-size-chart.png"
+        sizeChartLink: new URL(require("844150d395660c4a")).href
     },
     {
         id: "b86ddc8b-3501-4b17-9889-a3bad6fb585f",
@@ -1497,11 +1510,12 @@ const products = [
             "mens"
         ]
     }
-].map((peoductdetail)=>{
-    return new product(peoductdetail);
+].map((productDetail)=>{
+    if (productDetail.type === 'clothing') return new clothing(productDetail);
+    return new product(productDetail);
 });
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","8fa2e05fb61abf48":"8askC","79e81b5e18fb6122":"jbrCA","713292e38d2b4e1e":"9EF45","f6624bf6a2268218":"eZyhR","29f75529913105ac":"heE1K","4c2003e97d8a32fa":"pFD14","3fd14ad3d44d28f5":"jcuN9","bfadfeca1caf57e5":"btm7x","942d80cb6c780a37":"b9djB","e63f2f3b56436b0c":"lBavl","164e7b1783651315":"5xiAn","5c573153f03df418":"2l96r","f557d7665608bb9a":"67wRE","6a19d07df23ffeec":"5GeAM","c8fe270cddbaac6a":"3PF2t","f185b01427631f3c":"kc3Nf","79d7ebd5cb858624":"9KWJY","be8781e7f3abf1e4":"iaGy8","8728fc80664a8334":"70Vu3","6f8f1bd3a902802a":"8Iywu","20e05467f4fd1881":"2R2Vw","3fc30d1ec1a2f04a":"38sm1","c017e3aba9ecfe8":"jEtY6","c3c5603e5b7c3117":"bKMRA","4de92de4cf14f469":"lTRRs","aeb22d5af9637354":"gSE8z","43597f1ce6a4011e":"1r2Pm","710d670729df6922":"79Mem","da575bb55def366a":"cr7ng","504aa1e6dca5e390":"1E56Q","2a3e82e5b0a1f95e":"jlX3A","b1ada0ea46ed76be":"baCkd","9d9ab29ff122d1d5":"7EtgC","b82f499a0f33d76a":"1rjyc","13e27d2286c3b86":"ak69C","3b488ef8e3174e1f":"7l98f","9688d973daebb103":"5WPea","4108d0099ca6228":"6ojTf","5cda820a12c5cb95":"iOdNR","64f2835b4e89a4bc":"aSy3x","61f46a53214595ca":"jaaqI","dc7a41dea58cdf80":"2eknN","../scripts/utils/money.js":"aBhv2"}],"8askC":[function(require,module,exports,__globalThis) {
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT","8fa2e05fb61abf48":"8askC","79e81b5e18fb6122":"jbrCA","713292e38d2b4e1e":"9EF45","f6624bf6a2268218":"eZyhR","29f75529913105ac":"heE1K","4c2003e97d8a32fa":"pFD14","3fd14ad3d44d28f5":"jcuN9","bfadfeca1caf57e5":"btm7x","942d80cb6c780a37":"b9djB","e63f2f3b56436b0c":"lBavl","164e7b1783651315":"5xiAn","5c573153f03df418":"2l96r","f557d7665608bb9a":"67wRE","6a19d07df23ffeec":"5GeAM","c8fe270cddbaac6a":"3PF2t","f185b01427631f3c":"kc3Nf","79d7ebd5cb858624":"9KWJY","be8781e7f3abf1e4":"iaGy8","8728fc80664a8334":"70Vu3","6f8f1bd3a902802a":"8Iywu","20e05467f4fd1881":"2R2Vw","3fc30d1ec1a2f04a":"38sm1","c017e3aba9ecfe8":"jEtY6","c3c5603e5b7c3117":"bKMRA","4de92de4cf14f469":"lTRRs","aeb22d5af9637354":"gSE8z","43597f1ce6a4011e":"1r2Pm","710d670729df6922":"79Mem","da575bb55def366a":"cr7ng","504aa1e6dca5e390":"1E56Q","2a3e82e5b0a1f95e":"jlX3A","b1ada0ea46ed76be":"baCkd","9d9ab29ff122d1d5":"7EtgC","b82f499a0f33d76a":"1rjyc","13e27d2286c3b86":"ak69C","3b488ef8e3174e1f":"7l98f","9688d973daebb103":"5WPea","4108d0099ca6228":"6ojTf","5cda820a12c5cb95":"iOdNR","64f2835b4e89a4bc":"aSy3x","61f46a53214595ca":"jaaqI","dc7a41dea58cdf80":"2eknN","../scripts/utils/money.js":"aBhv2","844150d395660c4a":"hBXJQ"}],"8askC":[function(require,module,exports,__globalThis) {
 module.exports = module.bundle.resolve("athletic-cotton-socks-6-pairs.bafc5ceb.jpg") + "?" + Date.now();
 
 },{}],"jbrCA":[function(require,module,exports,__globalThis) {
@@ -1635,6 +1649,9 @@ function Money(price) {
     return (price / 100).toFixed(2);
 }
 
-},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}]},["c2stP"], null, "parcelRequire233d", {}, "./", "/")
+},{"@parcel/transformer-js/src/esmodule-helpers.js":"jnFvT"}],"hBXJQ":[function(require,module,exports,__globalThis) {
+module.exports = module.bundle.resolve("clothing-size-chart.a0bc7bb2.png") + "?" + Date.now();
+
+},{}]},["c2stP"], null, "parcelRequire233d", {}, "./", "/")
 
 //# sourceMappingURL=checkout.fa9f4e33.js.map

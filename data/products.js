@@ -30,6 +30,23 @@ class product {
   getPrice(){
     return `$${Money(this.priceCents)}`
   }
+
+  getExtraHtml(){
+    return ''
+  }
+}
+
+class clothing extends product {
+  sizeChartLink;
+
+  constructor(productDetail){
+    super(productDetail);
+    this.sizeChartLink = productDetail.sizeChartLink;
+  }
+
+  getExtraHtml(){
+    return `<a href="${this.sizeChartLink}" target="_blank">size chart</a>`
+  }
 }
 
 export const products = [
@@ -77,7 +94,7 @@ export const products = [
       "mens"
     ],
     type: "clothing",
-    sizeChartLink: "images/clothing-size-chart.png"
+    sizeChartLink: new URL("../images/clothing-size-chart.png", import.meta.url).href
   },
   {
     id: "54e0eccd-8f36-462b-b68a-8182611d9add",
@@ -201,7 +218,7 @@ export const products = [
       "apparel"
     ],
     type: "clothing",
-    sizeChartLink: "images/clothing-size-chart.png"
+    sizeChartLink: new URL("../images/clothing-size-chart.png", import.meta.url).href
   },
   {
     id: "aad29d11-ea98-41ee-9285-b916638cac4a",
@@ -344,7 +361,7 @@ export const products = [
       "apparel"
     ],
     type: "clothing",
-    sizeChartLink: "images/clothing-size-chart.png"
+    sizeChartLink: new URL("../images/clothing-size-chart.png", import.meta.url).href
   },
   {
     id: "a93a101d-79ef-4cf3-a6cf-6dbe532a1b4a",
@@ -393,7 +410,7 @@ export const products = [
       "mens"
     ],
     type: "clothing",
-    sizeChartLink: "images/clothing-size-chart.png"
+    sizeChartLink: new URL("../images/clothing-size-chart.png", import.meta.url).href
   },
   {
     id: "b86ddc8b-3501-4b17-9889-a3bad6fb585f",
@@ -691,6 +708,9 @@ export const products = [
       "mens"
     ]
   }
-].map((peoductdetail) => {
-  return new product(peoductdetail)
+].map((productDetail) => {
+  if(productDetail.type === 'clothing'){
+    return new clothing(productDetail)
+  }
+  return new product(productDetail)
 })

@@ -1,4 +1,4 @@
-import {cart} from "../data/cart.js"
+import { cart } from "../data/cart.js"
 import { products } from "../data/products.js"
 import { Money } from "./utils/money.js";
 
@@ -21,7 +21,7 @@ const ratingImages = {
 
 
 products.forEach((product) => {
-    products_string = products_string + `
+  products_string = products_string + `
         <div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
@@ -59,12 +59,16 @@ products.forEach((product) => {
             </select>
           </div>
 
+          ${product.getExtraHtml()}
+          
           <div class="product-spacer"></div>
 
           <div class="added-to-cart">
             <img src="images/icons/checkmark.png">
             Added
           </div>
+
+          
 
           <button class="add-to-cart-button button-primary js-button" data-product-id="${product.id}">
             Add to Cart
@@ -74,20 +78,20 @@ products.forEach((product) => {
 })
 
 function updateCartQuantity() {
-    let totalCartQuantity = 0;
-    cart.cartItem.forEach((elem) => {
-        totalCartQuantity += elem.quantity
-    })
+  let totalCartQuantity = 0;
+  cart.cartItem.forEach((elem) => {
+    totalCartQuantity += elem.quantity
+  })
 
-    document.querySelector('.js-cart-quantity').innerHTML = totalCartQuantity
+  document.querySelector('.js-cart-quantity').innerHTML = totalCartQuantity
 }
 
 document.querySelector('.products-grid').innerHTML = products_string
 
 document.querySelectorAll('.js-button').forEach((btn) => {
-    btn.addEventListener('click', () => {
-        const productId = btn.dataset.productId;
-        cart.addProductToCart(productId)
-        updateCartQuantity()
-    })
+  btn.addEventListener('click', () => {
+    const productId = btn.dataset.productId;
+    cart.addProductToCart(productId)
+    updateCartQuantity()
+  })
 })

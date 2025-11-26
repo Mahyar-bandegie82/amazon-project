@@ -746,14 +746,14 @@ const ratingImages = {
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="${ratingImages[product.rating.stars * 10]}">
+              src="${ratingImages[product.getStars()]}">
             <div class="product-rating-count link-primary">
               ${product.rating.count}
             </div>
           </div>
 
           <div class="product-price">
-            $${(0, _moneyJs.Money)(product.priceCents)}
+            $${product.getPrice()}
           </div>
 
           <div class="product-quantity-container">
@@ -771,12 +771,16 @@ const ratingImages = {
             </select>
           </div>
 
+          ${product.getExtraHtml()}
+          
           <div class="product-spacer"></div>
 
           <div class="added-to-cart">
             <img src="images/icons/checkmark.png">
             Added
           </div>
+
+          
 
           <button class="add-to-cart-button button-primary js-button" data-product-id="${product.id}">
             Add to Cart
